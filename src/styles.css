@@ -12,6 +12,11 @@
 
 /* ── Notification bell wrapper & badge ─────────────────────────────────────── */
 .notif-wrap{position:relative;display:inline-flex}
+.notif-wrap>.icon-button{width:44px;height:44px;border-radius:12px;color:var(--green-dark);transition:background .16s,color .16s,border-color .16s,transform .16s,box-shadow .16s}
+.notif-wrap>.icon-button:hover{background:#edf7ef;border-color:#b9d7bf;color:var(--green-dark);transform:translateY(-1px);box-shadow:0 3px 10px rgba(24,36,31,.1)}
+.notif-wrap>.icon-button:active{transform:translateY(0) scale(.96)}
+.notif-wrap>.icon-button:focus-visible{outline:3px solid #4b9862;outline-offset:3px}
+.notif-wrap>.icon-button.notification-active{background:#e6f2e8;border-color:#b9d7bf;color:var(--green-dark);box-shadow:0 0 0 3px rgba(75,152,98,.12)}
 .notif-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;background:#e05c2e;color:#fff;border-radius:10px;font:700 10px 'DM Sans';display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;line-height:1;pointer-events:none;box-sizing:border-box}
 
 /* ── Notification panel ─────────────────────────────────────────────────────── */
