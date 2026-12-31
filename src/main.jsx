@@ -70,7 +70,7 @@ function NotificationCenter({ notifications, onMarkRead, onMarkAllRead, onNaviga
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="notif-panel" role="dialog" aria-label="Notifications">
+    <div id="notification-panel" className="notif-panel" role="dialog" aria-label="Notifications">
       <div className="notif-header">
         <div className="notif-header-left">
           <span className="notif-title">Notifications</span>
@@ -214,12 +214,15 @@ function App() {
               <button
                 className={notificationsOpen ? 'icon-button notification-active' : 'icon-button'}
                 onClick={() => setNotificationsOpen(prev => !prev)}
-                aria-label="View notifications"
+                aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+                aria-haspopup="dialog"
+                aria-controls="notification-panel"
                 aria-expanded={notificationsOpen}
+                title="Notifications"
               >
                 <Bell size={19} />
                 {unreadCount > 0 && (
-                  <span className="notif-badge" aria-label={`${unreadCount} unread notifications`}>
+                  <span className="notif-badge" aria-hidden="true">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
